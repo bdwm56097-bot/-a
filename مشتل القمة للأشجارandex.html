@@ -1,0 +1,506 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشتل القمة للأشجار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* الألوان: أخضر = نمو وثقة وطبيعة، أزرق غامق = احترام وأمان، برتقالي = تحفيز للشراء */
+:root{
+  --green:#2e7d32;--green-dark:#1b5e20;--green-light:#e8f5e9;
+  --navy:#0d2b4e;--navy-2:#16406f;
+  --accent:#f57c00;--accent-dark:#e26f00;
+  --text:#1e2a33;--muted:#5f6d78;--bg:#fbfaf6;--card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Cairo",Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:10px}
+.brand{font-size:22px;font-weight:bold}
+.brand span{color:#9ee09e}
+nav a{color:#fff;text-decoration:none;margin-inline-start:16px;font-size:15px;opacity:.9}
+nav a:hover{opacity:1;color:#9ee09e}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 50%,var(--green-dark) 100%);color:#fff;text-align:center;padding:70px 16px}
+.hero h1{font-size:34px;margin-bottom:10px}
+.hero p{font-size:17px;opacity:.95;max-width:640px;margin:auto}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px;font-size:14px}
+.trust span{background:rgba(255,255,255,.12);padding:5px 14px;border-radius:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:24px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;margin-top:22px;font-family:inherit;box-shadow:0 4px 12px rgba(245,124,0,.35);transition:background .2s}
+.btn:hover{background:var(--accent-dark)}
+.btn-green{background:var(--green);box-shadow:none}
+.btn-green:hover{background:var(--green-dark)}
+.btn-navy{background:var(--navy);box-shadow:none}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:#eceff1;color:var(--text);box-shadow:none}
+.btn-ghost:hover{background:#dfe4e7}
+section{padding:50px 0}
+h2{color:var(--navy);font-size:26px;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:26px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{background:#fff;border:1px solid var(--green);color:var(--green);padding:7px 16px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:14px}
+.filters button.active{background:var(--green);color:#fff}
+.search{display:block;width:100%;max-width:420px;margin:0 auto 22px;padding:10px 14px;border:1px solid #cfd8dc;border-radius:10px;font-family:inherit;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(13,43,78,.08);transition:transform .2s;display:flex;flex-direction:column;position:relative}
+.card:hover{transform:translateY(-4px)}
+.badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:10px;z-index:1}
+.img{height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--green-light)}
+.img img{width:100%;height:100%;object-fit:cover}
+.body{padding:16px;display:flex;flex-direction:column;flex:1}
+.cat{display:inline-block;font-size:12px;background:var(--green-light);color:var(--green-dark);padding:2px 10px;border-radius:10px;margin-bottom:6px;align-self:flex-start}
+.card h3{color:var(--navy);font-size:18px;margin-bottom:4px}
+.card p{color:var(--muted);font-size:14px;min-height:42px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price strong{color:var(--green-dark);font-size:20px}
+.price small{color:var(--muted)}
+.buy{display:block;text-align:center;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;padding:9px;border-radius:10px;font-weight:bold;font-size:15px}
+.buy:hover{background:var(--accent-dark)}
+.empty{text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.feat{border-right:4px solid var(--green);padding:14px 18px;background:var(--bg);border-radius:8px}
+.feat h4{color:var(--navy);margin-bottom:4px}
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact .sub{color:#c9d6e3}
+.contact p{margin:6px 0;font-size:16px}
+footer{background:#081d35;color:#c9d6e3;text-align:center;padding:18px;font-size:14px}
+/* Cart */
+button.buy{border:none;width:100%;font-family:inherit;cursor:pointer;font-size:15px}
+.cart-btn{background:var(--accent);color:#fff!important;padding:6px 14px;border-radius:18px;font-weight:bold;opacity:1!important}
+.cart-btn:hover{background:var(--accent-dark)}
+#cartItems .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee}
+#cartItems .item .name{flex:1}
+.cart-total{font-size:18px;margin-top:12px;text-align:left}
+.cart-total strong{color:var(--green-dark)}
+/* Fly-to-cart animation */
+.fly{position:fixed;z-index:100;width:64px;height:64px;border-radius:50%;background:var(--green-light);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:30px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25);overflow:hidden;will-change:transform,left,top}
+.fly img{width:100%;height:100%;object-fit:cover}
+.bump{display:inline-block;animation:bump .45s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.cart-btn.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* Admin */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.box h3{color:var(--navy);margin-bottom:14px}
+.box label{display:block;font-size:14px;margin:10px 0 4px;color:var(--text)}
+.box input,.box select,.box textarea{width:100%;padding:9px 11px;border:1px solid #cfd8dc;border-radius:8px;font-family:inherit;font-size:15px}
+.box textarea{min-height:70px}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.row .btn{margin-top:0}
+.admin-list{margin-top:14px;border-top:1px solid #eee;padding-top:10px;font-size:14px}
+.admin-list .item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #eee;gap:8px}
+.admin-list .item .name{flex:1}
+.mini{border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;color:#fff}
+.mini-edit{background:var(--green)}
+.mini-del{background:#c62828}
+.err{color:#c62828;font-size:14px;margin-top:8px;display:none}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:600px){.hero h1{font-size:26px}nav a{margin-inline-start:10px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">🌳 مشتل <span>القمة</span></div>
+    <nav>
+      <a href="#products">منتجاتنا</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+      <a href="#" class="cart-btn" onclick="openCart();return false;">🛒 السلة <span id="cartCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>مشتل القمة للأشجار</h1>
+  <p>أشجار مثمرة، ونخيل، وأشجار زينة، وشتلات قوية وصحية تنمو معك، بأسعار واضحة وجودة نثق بها.</p>
+  <div class="trust">
+    <span>✅ شتلات مضمونة</span>
+    <span>🚚 توصيل للمنطقة</span>
+    <span>🌱 إرشاد مجاني للزراعة</span>
+  </div>
+  <a class="btn" href="#products">تصفح المنتجات الآن</a>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <h2>منتجاتنا</h2>
+    <p class="sub">أسعار محدّثة وكميات محدودة من أفضل الأصناف</p>
+    <input class="search" id="search" type="text" placeholder="ابحث عن شجرة أو نبتة...">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>لماذا مشتل القمة؟</h2>
+    <p class="sub">خبرة في زراعة وتجهيز الأشجار والشتلات</p>
+    <div class="about-grid">
+      <div class="feat"><h4>🌱 شتلات سليمة</h4><p>نعتني بكل شتلة منذ بدايتها حتى تصل إليك قوية وصحية.</p></div>
+      <div class="feat"><h4>💧 نصائح للزراعة</h4><p>نرشدك لطريقة الزراعة والري المناسبة لكل صنف، لتنجح شجرتك من أول موسم.</p></div>
+      <div class="feat"><h4>💰 أسعار واضحة</h4><p>جميع الأسعار معروضة بوضوح دون رسوم خفية أو مفاجآت.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>تواصل معنا</h2>
+    <p class="sub">نسعد بخدمتك وإجابة استفساراتك، ونرد بسرعة</p>
+    <p>📞 الهاتف: <span id="c-phone" dir="ltr">0911999850</span></p>
+    <p>💬 واتساب: <span id="c-wa" dir="ltr">0911999850</span></p>
+    <p>📍 العنوان: <span id="c-addr">رأس المحلة - يوجد توصيل</span></p>
+    <p>🕘 ساعات العمل: <span id="c-hours">24 ساعة</span></p>
+    <a class="btn" href="#products" style="margin-top:18px">اطلب شجرتك الآن</a>
+    <div style="margin-top:14px"><button class="btn btn-navy" onclick="openAdmin()" style="margin-top:0;font-size:14px">دخول المدير</button></div>
+  </div>
+</section>
+
+<footer>© مشتل القمة للأشجار — جميع الحقوق محفوظة</footer>
+
+<!-- Cart modal -->
+<div class="modal" id="cartModal">
+  <div class="box">
+    <h3>سلة المشتريات</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total">المجموع: <strong id="cartTotal">0</strong> د.ل</div>
+    <label>الاسم (اختياري)</label>
+    <input id="c-name" placeholder="اسمك">
+    <label>رقم الهاتف (اختياري)</label>
+    <input id="c-custphone" type="tel" placeholder="09xxxxxxxx">
+    <div class="row">
+      <button class="btn btn-green" id="sendBtn" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+      <button class="btn btn-ghost" onclick="closeModals()">إغلاق</button>
+    </div>
+    <div class="note">سيُفتح واتساب برسالة جاهزة تحتوي على طلبك، وتُرسل إلى 0911999850.</div>
+  </div>
+</div>
+
+<!-- Admin login -->
+<div class="modal" id="loginModal">
+  <div class="box">
+    <h3>دخول المدير</h3>
+    <label>كلمة المرور</label>
+    <input type="password" id="pass" placeholder="أدخل كلمة المرور">
+    <div class="err" id="loginErr">كلمة المرور غير صحيحة</div>
+    <div class="row">
+      <button class="btn btn-green" onclick="login()">دخول</button>
+      <button class="btn btn-ghost" onclick="closeModals()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin panel -->
+<div class="modal" id="adminModal">
+  <div class="box">
+    <h3 id="formTitle">إضافة منتج جديد</h3>
+    <input type="hidden" id="p-id">
+    <label>اسم المنتج</label>
+    <input id="p-name" placeholder="مثال: شجرة زيتون">
+    <label>الفئة</label>
+    <select id="p-cat">
+      <option>أشجار مثمرة</option>
+      <option>أشجار زينة</option>
+      <option>نخيل</option>
+      <option>شتلات</option>
+      <option>أخرى</option>
+    </select>
+    <label>السعر (بالدينار)</label>
+    <input id="p-price" type="number" min="0" placeholder="مثال: 25">
+    <label>الوصف (اختياري)</label>
+    <textarea id="p-desc" placeholder="وصف قصير للمنتج"></textarea>
+    <label>صورة المنتج (اختياري)</label>
+    <input id="p-file" type="file" accept="image/*" onchange="pickImage(this)">
+    <div class="note" id="imgStatus">لم يتم اختيار صورة</div>
+    <img id="imgPreview" alt="" style="display:none;width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:6px">
+    <input id="p-img" type="hidden">
+    <label>شارة على المنتج (اختياري)</label>
+    <select id="p-badge">
+      <option value="">بدون شارة</option>
+      <option value="الأكثر طلباً">الأكثر طلباً</option>
+      <option value="عرض خاص">عرض خاص</option>
+      <option value="جديد">جديد</option>
+    </select>
+    <div class="err" id="addErr">يرجى تعبئة الاسم والسعر</div>
+    <div class="row">
+      <button class="btn btn-green" id="saveBtn" onclick="saveProduct()">إضافة المنتج</button>
+      <button class="btn btn-ghost" onclick="resetForm()">مسح الحقول</button>
+      <button class="btn btn-navy" onclick="closeModals()">إغلاق</button>
+    </div>
+    <div class="note">التعديل يتم بالضغط على "تعديل" بجانب المنتج في القائمة أدناه.</div>
+    <div class="admin-list" id="adminList"></div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "0911999850a"; // غيّر كلمة المرور قبل النشر
+const STORE_KEY = "bin_ammar_products";
+const defaults = [
+  {id:1,name:"شجرة زيتون",cat:"أشجار مثمرة",price:25,desc:"شتلة زيتون معمّرة بجذور قوية.",img:"",badge:"الأكثر طلباً"},
+  {id:2,name:"نخلة مجدول",cat:"نخيل",price:60,desc:"نخلة مجدول مثمرة للزراعة المنزلية والمزارع.",img:"",badge:""},
+  {id:3,name:"شجرة ليمون",cat:"أشجار مثمرة",price:20,desc:"شتلة ليمون حامض بإنتاج وفير.",img:"",badge:"عرض خاص"},
+  {id:4,name:"شجرة كافور",cat:"أشجار زينة",price:15,desc:"ظل جميل وتشكيل أنيق للحدائق.",img:"",badge:""},
+  {id:5,name:"شتلة زهور مشكلة",cat:"شتلات",price:5,desc:"شتلات زينة متنوعة الألوان.",img:"",badge:"جديد"}
+];
+const emojiFor = {"أشجار مثمرة":"🍋","أشجار زينة":"🌳","نخيل":"🌴","شتلات":"🌸","أخرى":"🌿"};
+let products = load();
+let currentCat = "الكل";
+let editingId = null;
+
+function load(){
+  try{ const s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : defaults.slice(); }
+  catch(e){ return defaults.slice(); }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(products)); }catch(e){}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderFilters(){
+  const cats = ["الكل", ...new Set(products.map(p=>p.cat))];
+  document.getElementById("filters").innerHTML = cats.map(c =>
+    `<button class="${c===currentCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("");
+}
+function setCat(c){ currentCat = c; render(); }
+
+function render(){
+  renderFilters();
+  const q = document.getElementById("search").value.trim();
+  const list = products.filter(p =>
+    (currentCat==="الكل" || p.cat===currentCat) && (!q || p.name.includes(q)));
+  const grid = document.getElementById("grid");
+  if(!list.length){ grid.innerHTML = `<div class="empty">لا توجد منتجات مطابقة حالياً.</div>`; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
+      <div class="img">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.remove()">` : (emojiFor[p.cat]||"🌿")}</div>
+      <div class="body">
+        <span class="cat">${esc(p.cat)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc||"")}</p>
+        <div class="price"><strong>${esc(p.price)} د.ل</strong><small>السعر</small></div>
+        <button class="buy" onclick="addToCart(${p.id}, this)">أضف للسلة</button>
+      </div>
+    </div>`).join("");
+}
+
+document.getElementById("search").addEventListener("input", render);
+
+// ===== السلة =====
+const WA_NUMBER = "218911999850"; // واتساب بصيغة دولية (ليبيا +218)
+const CART_KEY = "bin_ammar_cart";
+let cart = loadCart();
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } }
+function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){} updateCartCount(); }
+function updateCartCount(){
+  document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  // ملاحظة: الـ bump يُفعَّل من flyToCart بعد وصول الطائر
+}
+function addToCart(id, btn){
+  const it = cart.find(x=>x.id===id);
+  if(it) it.qty++; else cart.push({id, qty:1});
+  saveCart();
+  if(btn) flyToCart(btn.closest(".card"), id);
+}
+
+// ===== تأثير الطيران إلى السلة (منحنى Bezier) =====
+function flyToCart(card, id){
+  const cartBtn = document.querySelector(".cart-btn");
+  const badge = document.getElementById("cartCount");
+  if(!card || !cartBtn) return;
+  const src = card.querySelector(".img").getBoundingClientRect();
+  const dst = cartBtn.getBoundingClientRect();
+  const p = products.find(x=>x.id===id);
+  const ghost = document.createElement("div");
+  ghost.className = "fly";
+  const imgEl = card.querySelector(".img img");
+  if(imgEl){ ghost.innerHTML = `<img src="${imgEl.src}" alt="">`; }
+  else { ghost.textContent = (p && emojiFor[p.cat]) || "🌿"; }
+  document.body.appendChild(ghost);
+
+  const sx = src.left + src.width/2 - 32, sy = src.top + src.height/2 - 32;
+  const ex = dst.left + dst.width/2 - 32, ey = dst.top + dst.height/2 - 32;
+  // نقطة التحكم فوق المسار لصنع القوس
+  const cx = (sx + ex) / 2, cy = Math.min(sy, ey) - 160;
+  const duration = 800, start = performance.now();
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function frame(now){
+    const t = Math.min(1, (now - start) / (reduce ? 1 : duration));
+    const e = 1 - Math.pow(1 - t, 3); // تسارع ناعم
+    const x = (1-e)*(1-e)*sx + 2*(1-e)*e*cx + e*e*ex;
+    const y = (1-e)*(1-e)*sy + 2*(1-e)*e*cy + e*e*ey;
+    const scale = 1 - 0.7*e;
+    ghost.style.left = x + "px";
+    ghost.style.top = y + "px";
+    ghost.style.transform = `scale(${scale})`;
+    ghost.style.opacity = t > 0.85 ? String(1 - (t-0.85)/0.15) : "1";
+    if(t < 1){ requestAnimationFrame(frame); }
+    else {
+      ghost.remove();
+      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+      cartBtn.classList.remove("shake"); void cartBtn.offsetWidth; cartBtn.classList.add("shake");
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function changeQty(id, d){
+  const it = cart.find(x=>x.id===id); if(!it) return;
+  it.qty += d;
+  if(it.qty <= 0) cart = cart.filter(x=>x.id!==id);
+  saveCart(); renderCart();
+}
+function openCart(){ renderCart(); document.getElementById("cartModal").classList.add("open"); }
+function renderCart(){
+  const box = document.getElementById("cartItems");
+  const valid = cart.filter(i=>products.some(p=>p.id===i.id));
+  if(!valid.length){
+    box.innerHTML = '<div class="empty">السلة فارغة</div>';
+    document.getElementById("cartTotal").textContent = "0";
+    document.getElementById("sendBtn").disabled = true;
+    return;
+  }
+  let total = 0;
+  box.innerHTML = valid.map(i=>{
+    const p = products.find(x=>x.id===i.id), sub = p.price*i.qty; total += sub;
+    return `<div class="item"><span class="name">${esc(p.name)}<br><small>${esc(p.price)} د.ل</small></span>
+      <span><button class="mini mini-edit" onclick="changeQty(${p.id},-1)">−</button> ${i.qty} <button class="mini mini-edit" onclick="changeQty(${p.id},1)">+</button></span>
+      <strong>${sub} د.ل</strong></div>`;
+  }).join("");
+  document.getElementById("cartTotal").textContent = total;
+  document.getElementById("sendBtn").disabled = false;
+}
+function sendOrder(){
+  const name = document.getElementById("c-name").value.trim();
+  const phone = document.getElementById("c-custphone").value.trim();
+  const lines = ["طلب جديد من موقع مشتل القمة 🌳", ""];
+  let total = 0;
+  cart.forEach(i=>{
+    const p = products.find(x=>x.id===i.id); if(!p) return;
+    total += p.price*i.qty;
+    lines.push(`- ${p.name} × ${i.qty} = ${p.price*i.qty} د.ل`);
+  });
+  lines.push("", `المجموع: ${total} د.ل`);
+  if(name) lines.push(`الاسم: ${name}`);
+  if(phone) lines.push(`رقم الهاتف: ${phone}`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  cart = []; saveCart(); renderCart();
+}
+updateCartCount();
+
+function openAdmin(){ document.getElementById("loginModal").classList.add("open"); document.getElementById("pass").value=""; document.getElementById("loginErr").style.display="none"; }
+function closeModals(){ document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open")); }
+function login(){
+  if(document.getElementById("pass").value === ADMIN_PASSWORD){
+    closeModals();
+    document.getElementById("adminModal").classList.add("open");
+    resetForm();
+  } else {
+    document.getElementById("loginErr").style.display="block";
+  }
+}
+document.getElementById("pass").addEventListener("keydown", e=>{ if(e.key==="Enter") login(); });
+
+function pickImage(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // تصغير الصورة لتقليل حجم التخزين
+      const max = 800, scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const data = c.toDataURL("image/jpeg", 0.8);
+      document.getElementById("p-img").value = data;
+      const pv = document.getElementById("imgPreview");
+      pv.src = data; pv.style.display = "block";
+      document.getElementById("imgStatus").textContent = "تم اختيار الصورة ✔";
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetForm(){
+  editingId = null;
+  document.getElementById("p-id").value="";
+  ["p-name","p-price","p-desc","p-img"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("p-file").value="";
+  document.getElementById("imgPreview").style.display="none";
+  document.getElementById("imgStatus").textContent="لم يتم اختيار صورة";
+  document.getElementById("p-cat").selectedIndex=0;
+  document.getElementById("p-badge").selectedIndex=0;
+  document.getElementById("formTitle").textContent="إضافة منتج جديد";
+  document.getElementById("saveBtn").textContent="إضافة المنتج";
+  document.getElementById("addErr").style.display="none";
+  renderAdminList();
+}
+function startEdit(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  editingId = id;
+  document.getElementById("p-name").value = p.name;
+  document.getElementById("p-cat").value = p.cat;
+  document.getElementById("p-price").value = p.price;
+  document.getElementById("p-desc").value = p.desc||"";
+  document.getElementById("p-img").value = p.img||"";
+  const pv = document.getElementById("imgPreview");
+  pv.src = p.img||""; pv.style.display = p.img ? "block" : "none";
+  document.getElementById("imgStatus").textContent = p.img ? "الصورة الحالية محفوظة (اختر صورة جديدة للتغيير)" : "لا توجد صورة";
+  document.getElementById("p-badge").value = p.badge||"";
+  document.getElementById("formTitle").textContent="تعديل المنتج";
+  document.getElementById("saveBtn").textContent="حفظ التعديل";
+  document.getElementById("addErr").style.display="none";
+  document.getElementById("p-name").scrollIntoView({block:"center"});
+}
+function saveProduct(){
+  const name = document.getElementById("p-name").value.trim();
+  const price = document.getElementById("p-price").value;
+  const err = document.getElementById("addErr");
+  if(!name || price===""){ err.style.display="block"; return; }
+  err.style.display="none";
+  const data = {
+    name,
+    cat: document.getElementById("p-cat").value,
+    price: Number(price),
+    desc: document.getElementById("p-desc").value.trim(),
+    img: document.getElementById("p-img").value.trim(),
+    badge: document.getElementById("p-badge").value
+  };
+  if(editingId !== null){
+    products = products.map(p => p.id===editingId ? {...p, ...data} : p);
+  } else {
+    products.push({id: Date.now(), ...data});
+  }
+  save(); resetForm(); render();
+}
+function deleteProduct(id){
+  if(!confirm("هل تريد حذف هذا المنتج؟")) return;
+  products = products.filter(p=>p.id!==id);
+  save(); resetForm(); render();
+}
+function renderAdminList(){
+  document.getElementById("adminList").innerHTML = products.map(p =>
+    `<div class="item"><span class="name">${esc(p.name)} — ${esc(p.price)} د.ل</span>
+      <button class="mini mini-edit" onclick="startEdit(${p.id})">تعديل</button>
+      <button class="mini mini-del" onclick="deleteProduct(${p.id})">حذف</button></div>`).join("");
+}
+
+render();
+</script>
+</body>
+</html>
+
+</body></html>
